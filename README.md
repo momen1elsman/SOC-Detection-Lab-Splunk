@@ -91,7 +91,7 @@ Detection focused on:
 ## SPL Query – Brute Force Detection
 
 ```spl
-sourcetype=linux_secure "Failed password"
+sourcetype=linux_secure "Failed password" earliest=-10m
 | stats count by src_ip, user
 | where count > 10
 ```
@@ -103,12 +103,33 @@ images/06-bruteforce-query.png
 ## SPL Query – Port Scan Detection
 
 ```spl
-sourcetype=ids OR firewall
+(sourcetype=ids OR sourcetype=firewall) earliest=-15m
 | stats dc(dest_port) as unique_ports by src_ip
 | where unique_ports > 15
+| sort - unique_ports
 ```
 
 images/07-portscan-query.png
+
+---
+
+## SPL Query – Successful Login After Multiple Failures
+
+Detects a successful SSH login from the same source IP and user after a burst of failed attempts. This is the highest-severity signal in the lab: it means the brute force worked.
+
+```spl
+sourcetype=linux_secure ("Failed password" OR "Accepted password") earliest=-30m
+| eval outcome=if(like(_raw, "%Accepted password%"), "success", "failure")
+| stats count(eval(outcome="failure")) as failures,
+        count(eval(outcome="success")) as successes,
+        min(eval(if(outcome="failure", _time, null()))) as first_failure,
+        max(eval(if(outcome="success", _time, null()))) as last_success
+  by src_ip, user
+| where failures > 5 AND successes > 0 AND last_success > first_failure
+| convert ctime(first_failure) ctime(last_success)
+```
+
+Sigma versions of all three detections, plus an explanation of each fix, are in [SOC-Detection-Lab-Splunk-fixed-detections.md](SOC-Detection-Lab-Splunk-fixed-detections.md).
 
 ---
 
@@ -184,3 +205,4 @@ images/10-target-and-detection-evidence.png
 The complete lab report is available in:
 
 `SOC-Detection-Lab.pdf`
+
