@@ -30,7 +30,7 @@ The simulated attack chain included:
 
 ## Lab Overview
 
-![Lab overview](01-lab-overview.png.png)
+![Lab overview](01-lab-overview.png)
 
 ---
 
@@ -98,6 +98,8 @@ sourcetype=linux_secure "Failed password" earliest=-10m
 
 ![Brute-force detection query](06-bruteforce-query.png)
 
+*This screenshot is from the original lab run and shows the query without a time window. The query above adds `earliest=-10m` to the same detection; the grouping and threshold are unchanged.*
+
 ---
 
 ## SPL Query – Port Scan Detection
@@ -110,6 +112,8 @@ sourcetype=linux_secure "Failed password" earliest=-10m
 ```
 
 ![Port-scan detection query](07-portscan-query.png)
+
+*This screenshot is from the original lab run and shows `sourcetype=ids OR firewall`, where `firewall` is read as a keyword rather than a sourcetype, and no time window. The query above fixes both, with the same detection logic.*
 
 ---
 
@@ -130,6 +134,14 @@ sourcetype=linux_secure ("Failed password" OR "Accepted password") earliest=-30m
 ```
 
 Sigma versions of all three detections, plus an explanation of each fix, are in [SOC-Detection-Lab-Splunk-fixed-detections.md](SOC-Detection-Lab-Splunk-fixed-detections.md).
+
+---
+
+## Attack Chain Summary
+
+![The full attack chain, from reconnaissance to detection](08-attack-chain-summary.png)
+
+The chain end to end: reconnaissance with Nmap, exploitation with Hydra, compromise by a successful login, and detection in Splunk.
 
 ---
 
