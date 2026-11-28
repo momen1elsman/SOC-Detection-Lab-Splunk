@@ -30,7 +30,7 @@ The simulated attack chain included:
 
 ## Lab Overview
 
-01-lab-overview.png.png
+![Lab overview](01-lab-overview.png.png)
 
 ---
 
@@ -42,7 +42,7 @@ The attack environment consisted of:
 - Victim Machine
 - Splunk SIEM
 
-02-attack-scenario.png
+![Attack scenario](02-attack-scenario.png)
 
 ---
 
@@ -50,7 +50,7 @@ The attack environment consisted of:
 
 The attacker performed host discovery and service enumeration.
 
-03-reconnaissance-phase.png
+![Reconnaissance phase](03-reconnaissance-phase.png)
 
 ### Objectives
 
@@ -64,7 +64,7 @@ The attacker performed host discovery and service enumeration.
 
 Hydra was used to launch multiple authentication attempts against the SSH service.
 
-04-bruteforce-phase.png
+![Brute-force attack phase](04-bruteforce-phase.png)
 
 ### Objectives
 
@@ -78,7 +78,7 @@ Hydra was used to launch multiple authentication attempts against the SSH servic
 
 Splunk collected logs generated during the attack.
 
-05-detection-telemetry.png
+![Detection telemetry](05-detection-telemetry.png)
 
 Detection focused on:
 
@@ -96,7 +96,7 @@ sourcetype=linux_secure "Failed password" earliest=-10m
 | where count > 10
 ```
 
-06-bruteforce-query.png
+![Brute-force detection query](06-bruteforce-query.png)
 
 ---
 
@@ -109,7 +109,7 @@ sourcetype=linux_secure "Failed password" earliest=-10m
 | sort - unique_ports
 ```
 
-07-portscan-query.png
+![Port-scan detection query](07-portscan-query.png)
 
 ---
 
@@ -137,7 +137,7 @@ Sigma versions of all three detections, plus an explanation of each fix, are in 
 
 Actual screenshot captured during reconnaissance.
 
-09-real-reconnaissance-evidence.png
+![Real reconnaissance evidence](09-real-reconnaissance-evidence.png)
 
 ---
 
@@ -145,7 +145,7 @@ Actual screenshot captured during reconnaissance.
 
 Actual Splunk screenshots showing event analysis.
 
-10-real-splunk-detection.png
+![Real Splunk detection screenshots](10-real-splunk-detection.png)
 
 ---
 
@@ -153,7 +153,7 @@ Actual Splunk screenshots showing event analysis.
 
 Victim IP verification and event volume analysis.
 
-11-target-and-detection-evidence.png
+![Target and detection evidence](11-target-and-detection-evidence.png)
 
 ---
 
