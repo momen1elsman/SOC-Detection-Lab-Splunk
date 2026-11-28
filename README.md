@@ -30,7 +30,7 @@ The simulated attack chain included:
 
 ## Lab Overview
 
-images/01-lab-overview.png
+01-lab-overview.png.png
 
 ---
 
@@ -42,7 +42,7 @@ The attack environment consisted of:
 - Victim Machine
 - Splunk SIEM
 
-images/02-attack-scenario.png
+02-attack-scenario.png
 
 ---
 
@@ -50,7 +50,7 @@ images/02-attack-scenario.png
 
 The attacker performed host discovery and service enumeration.
 
-images/03-reconnaissance-phase.png
+03-reconnaissance-phase.png
 
 ### Objectives
 
@@ -64,7 +64,7 @@ images/03-reconnaissance-phase.png
 
 Hydra was used to launch multiple authentication attempts against the SSH service.
 
-images/04-bruteforce-phase.png
+04-bruteforce-phase.png
 
 ### Objectives
 
@@ -78,7 +78,7 @@ images/04-bruteforce-phase.png
 
 Splunk collected logs generated during the attack.
 
-images/05-detection-telemetry.png
+05-detection-telemetry.png
 
 Detection focused on:
 
@@ -96,7 +96,7 @@ sourcetype=linux_secure "Failed password" earliest=-10m
 | where count > 10
 ```
 
-images/06-bruteforce-query.png
+06-bruteforce-query.png
 
 ---
 
@@ -109,7 +109,7 @@ images/06-bruteforce-query.png
 | sort - unique_ports
 ```
 
-images/07-portscan-query.png
+07-portscan-query.png
 
 ---
 
@@ -137,7 +137,7 @@ Sigma versions of all three detections, plus an explanation of each fix, are in 
 
 Actual screenshot captured during reconnaissance.
 
-images/08-real-reconnaissance-evidence.png
+09-real-reconnaissance-evidence.png
 
 ---
 
@@ -145,7 +145,7 @@ images/08-real-reconnaissance-evidence.png
 
 Actual Splunk screenshots showing event analysis.
 
-images/09-real-splunk-detection.png
+10-real-splunk-detection.png
 
 ---
 
@@ -153,7 +153,7 @@ images/09-real-splunk-detection.png
 
 Victim IP verification and event volume analysis.
 
-images/10-target-and-detection-evidence.png
+11-target-and-detection-evidence.png
 
 ---
 
